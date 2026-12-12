@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OTP Input</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <div class="icon">✉️</div>
+    <h1>Verify your email</h1>
+    <p class="sub">Enter the 6-digit code sent to <b>you@example.com</b>. Demo code: <b>123456</b></p>
+
+    <div class="otp" id="otp"></div>
+    <div class="msg" id="msg">&nbsp;</div>
+
+    <div class="timer">Didn't get it? <button id="resend" disabled>Resend in <span id="secs">30</span>s</button></div>
+
+    <button class="btn" id="verify">Verify</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

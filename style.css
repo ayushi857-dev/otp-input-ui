@@ -1,0 +1,32 @@
+    :root { --bg:#0b1020; --card:rgba(255,255,255,.05); --border:rgba(255,255,255,.12); --text:#f0f4ff; --muted:#9aa3c7; --a:#34d399; --b:#3b82f6; --bad:#f87171; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:radial-gradient(900px 600px at 50% 0%,rgba(52,211,153,.18),transparent 60%),var(--bg); color:var(--text); min-height:100vh; display:grid; place-items:center; padding:24px; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+    @keyframes shake { 20%,60%{transform:translateX(-8px)} 40%,80%{transform:translateX(8px)} }
+    @keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.12)} 100%{transform:scale(1)} }
+    @keyframes shine { 0%{left:-100%} 100%{left:150%} }
+    @keyframes blink { 50%{opacity:0} }
+    .card { width:100%; max-width:440px; padding:36px 30px; border-radius:30px; background:var(--card); border:1px solid var(--border); backdrop-filter:blur(18px); box-shadow:0 30px 60px rgba(0,0,0,.45); text-align:center; animation:fadeUp .6s ease both; }
+    .icon { width:64px; height:64px; margin:0 auto 14px; border-radius:20px; display:grid; place-items:center; font-size:1.8rem; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 12px 30px rgba(52,211,153,.35); }
+    h1 { font-size:1.6rem; }
+    .sub { color:var(--muted); margin:8px 0 26px; line-height:1.6; font-size:.95rem; }
+    .sub b { color:var(--text); }
+    .otp { display:flex; gap:10px; justify-content:center; margin-bottom:10px; }
+    .box { width:52px; height:62px; border-radius:16px; border:1px solid var(--border); background:rgba(0,0,0,.3); color:var(--text); font-size:1.7rem; font-weight:700; text-align:center; outline:none; caret-color:transparent; transition:border-color .25s, box-shadow .25s, transform .2s; }
+    .box:focus { border-color:var(--a); box-shadow:0 0 0 4px rgba(52,211,153,.2); transform:translateY(-2px); }
+    .box.filled { border-color:rgba(52,211,153,.6); animation:pop .3s ease; }
+    .otp.bad { animation:shake .4s; }
+    .box.bad { border-color:var(--bad); box-shadow:0 0 0 4px rgba(248,113,113,.2); }
+    .box.ok { border-color:var(--a); background:rgba(52,211,153,.12); }
+    .msg { min-height:1.4em; font-size:.9rem; margin:12px 0 18px; color:var(--muted); }
+    .msg.bad { color:var(--bad); }
+    .msg.ok { color:var(--a); }
+    .timer { font-size:.85rem; color:var(--muted); margin-bottom:18px; }
+    .timer button { background:none; border:none; color:var(--a); font:inherit; cursor:pointer; text-decoration:underline; }
+    .timer button:disabled { color:var(--muted); cursor:not-allowed; text-decoration:none; }
+    .btn { position:relative; overflow:hidden; width:100%; padding:15px; border:none; border-radius:14px; color:#052e1c; font:inherit; font-weight:700; cursor:pointer; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 12px 26px rgba(52,211,153,.3); transition:transform .2s; }
+    .btn::after { content:""; position:absolute; top:0; left:-100%; width:50%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.5),transparent); }
+    .btn:hover { transform:translateY(-2px); }
+    .btn:hover::after { animation:shine .8s; }
+    .cursor { display:inline-block; width:2px; height:1em; background:var(--a); animation:blink 1s steps(1) infinite; }
+  
